@@ -230,13 +230,13 @@
     <div class="boot-sub">♡ YOUR OSHI ARCHIVE IS LOADING ♡</div>
     <div class="boot-desc">
       歡迎來到推し活回憶遊戲機！<br>
-      準備好與「モルモット先生」一起解鎖本命的閃亮日常了嗎？
+      準備好與「モルモット先生（豚鼠君）」一起解鎖本命的閃亮日常了嗎？
     </div>
     <button class="start-btn" onclick="openStoryModal()">▶ START GAME</button>
     <div class="boot-footer">
       耳機準備好了嗎？開啟一場閃閃發亮的追星冒險 ♪<br>
       <span id="sound-status-text" style="cursor:pointer; text-decoration:underline;" onclick="toggleSound()">
-        [ SOUND: ON ♪ 點擊切換音效 ]
+        [ SOUND: ON ♪ 點擊切換音效與背景音樂 ]
       </span>
     </div>
   </div>
@@ -252,7 +252,7 @@
         <h2 class="story-heading" id="story-title">はじまりの物語 ♡</h2>
         <div class="story-text" id="story-content">
           深夜 00:00。<br>
-          你的電腦忽然收到一封來自「モルモット先生」的秘密訊息…
+          你的電腦忽然收到一封來自「モルモット先生（豚鼠君）」的秘密訊息…
         </div>
 
         <div id="story-setup-fields" class="hidden">
@@ -322,7 +322,7 @@
             <details style="margin-top:6px; cursor:pointer;">
               <summary style="color:#B8A9D9; font-size:12px;">[ ▸ 查看翻譯 / TRANSLATE ]</summary>
               <div id="npc-zh-text" style="margin-top:4px; font-size:13px; color:#E8E0FA;">
-                隨時都可以跟我聊天喔！今天的追星日常怎麼樣呀？(｡•ㅅ•｡)♡
+                隨時都可以跟豚鼠君聊天喔！今天的追星日常怎麼樣呀？(｡•ㅅ•｡)♡
               </div>
             </details>
           </div>
@@ -335,16 +335,16 @@
         </div>
 
         <div class="chat-input-row">
-          <input type="text" id="pochi-chat-input" class="retro-input" style="margin:0;" placeholder="輸入中文或日文跟モルモット先生對話... (・ω・)ノ" onkeydown="if(event.key==='Enter') sendChat()" />
+          <input type="text" id="pochi-chat-input" class="retro-input" style="margin:0;" placeholder="輸入中文或日文跟豚鼠君對話... (・ω・)ノ" onkeydown="if(event.key==='Enter') sendChat()" />
           <button class="retro-btn primary" onclick="sendChat()">TALK ▸</button>
         </div>
 
         <div class="chat-log-box" id="chat-history-log">
-          <div style="color:#7A6E94;">[ SYSTEM ] 與モルモット先生的對話紀錄會保存在這裡…</div>
+          <div style="color:#7A6E94;">[ SYSTEM ] 與モルモット先生（豚鼠君）的對話紀錄會保存在這裡…</div>
         </div>
       </div>
 
-      <!-- 模組 B：STUDIO MODE（專屬應援色拍立得合成器） -->
+      <!-- 模組 B：STUDIO MODE（專屬應援色拍立得＋18句日文應援語錄與即時輸入） -->
       <div id="scene-studio" class="hidden">
         <div class="studio-grid">
           <div class="panel-box">
@@ -367,21 +367,21 @@
           </div>
 
           <div class="canvas-stage">
-            <div id="studio-saved-toast" class="saved-toast hidden">★ MEMORY SAVED! // 拍立得製作完成 ★</div>
+            <div id="studio-saved-toast" class="saved-toast hidden">★ POLAROID UPDATED! // 拍立得語錄已同步 ★</div>
             <canvas id="collage-canvas" width="720" height="960"></canvas>
             <div style="display:flex; gap:10px; margin-top:10px;">
-              <button class="retro-btn primary" onclick="generateStudioMemory()">✧ 生成 AI 語錄並合成 ✧</button>
+              <button class="retro-btn primary" onclick="pickRandomOshiQuote()">🎲 隨機抽取日文語錄</button>
               <button class="retro-btn" onclick="downloadCanvas('collage-canvas', 'oshi_polaroid.png')">下載 PNG ▸</button>
             </div>
           </div>
 
           <div class="panel-box">
-            <div class="panel-title">[ 02 ] 心情筆記與語錄</div>
-            <label style="font-size:13px;">輸入心情（AI 自動轉日文）：</label>
-            <textarea id="studio-memo" rows="3" class="retro-input" placeholder="例：今天生人超級帥，眼神對到了…"></textarea>
+            <div class="panel-title">[ 02 ] 應援語錄與即時編輯</div>
+            <label style="font-size:13px;">手動輸入拍立得文字（即時同步）：</label>
+            <textarea id="studio-memo" rows="3" class="retro-input" placeholder="輸入日文或中文小語，打字時拍立得會即時更新..." oninput="syncManualStudioQuote(this.value)"></textarea>
 
             <div style="background:var(--theme-light); border:2px solid var(--theme-border); padding:10px; font-size:13px; line-height:1.6;">
-              <div style="font-weight:bold; color:var(--theme-border); margin-bottom:4px;">✦ 今日應援語錄：</div>
+              <div style="font-weight:bold; color:var(--theme-border); margin-bottom:4px;">✦ 目前印製語錄：</div>
               <div id="studio-quote-display">
                 <div style="font-weight:bold; margin-bottom:4px;">君と過ごしたこの瞬間がずっと宝物だよ ✧</div>
                 <div style="font-size:12px; color:#6B5B8C;">譯：和你一起度過的這一刻永遠都是寶物 ✧</div>
@@ -389,7 +389,7 @@
             </div>
 
             <div id="studio-pochi-comment" style="margin-top:12px; font-size:13px; color:#6B5B8C;">
-              (・囚・) 上傳照片並寫下心情，モルモット先生幫你做成專屬應援拍立得！
+              (・囚・) 按下「隨機抽取日文語錄」可輪流抽 18 句應援小語，也可以直接在上方手動打字即時修改喔！
             </div>
           </div>
         </div>
@@ -447,14 +447,13 @@
     </div>
   </div>
 
-  <canvas id="poster-canvas" width="900" height="840" class="hidden"></canvas>
+  <canvas id="poster-canvas" width="910" height="840" class="hidden"></canvas>
 
   <script>
     /* =====================================================================
-       ✦ [05/07] CORE STATE, THEME & AUDIO ┊ 全域狀態、應援色與音效引擎
+       ✦ [05/07] CORE STATE, THEME & 8-BIT AUDIO ┊ 全域狀態、應援色與音樂引擎
        ===================================================================== */
     const WORKER_API_URL = "https://dawn-breeze-0689.112601016.workers.dev/";
-    // 請將倉鼠圖片上傳至同一個 GitHub 專案資料夾並命名為 pochi.png
     const MASCOT_IMG_PATH = "./pochi.png";
 
     const THEMES = {
@@ -492,16 +491,22 @@
 
     function previewTheme(key) { playBeep(660, 0.06); applyTheme(key); }
 
+    /* Web Audio API 8-bit 音效與背景循環音樂引擎 */
     let audioCtx = null;
-    function playBeep(freq = 520, duration = 0.07) {
+    let bgmTimer = null;
+    let bgmStep = 0;
+    const BGM_NOTES = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 659.25, 587.33];
+
+    function playBeep(freq = 520, duration = 0.07, vol = 0.05) {
       if (!appState.soundOn) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = "square";
         osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
@@ -510,16 +515,39 @@
       } catch (e) {}
     }
 
+    function startBgm() {
+      if (!appState.soundOn || bgmTimer) return;
+      bgmTimer = setInterval(() => {
+        if (!appState.soundOn) return;
+        const note = BGM_NOTES[bgmStep % BGM_NOTES.length];
+        playBeep(note, 0.16, 0.018);
+        bgmStep++;
+      }, 280);
+    }
+
+    function stopBgm() {
+      if (bgmTimer) {
+        clearInterval(bgmTimer);
+        bgmTimer = null;
+      }
+    }
+
     function toggleSound() {
       appState.soundOn = !appState.soundOn;
-      document.getElementById("sound-status-text").textContent = appState.soundOn ? "[ SOUND: ON ♪ 點擊切換音效 ]" : "[ SOUND: OFF × 點擊開啟音效 ]";
+      document.getElementById("sound-status-text").textContent = appState.soundOn ? "[ SOUND: ON ♪ 點擊切換音效與背景音樂 ]" : "[ SOUND: OFF × 點擊開啟音效與背景音樂 ]";
       document.getElementById("top-sound-btn").textContent = appState.soundOn ? "[ ♪ ]" : "[ × ]";
-      if (appState.soundOn) playBeep(780, 0.08);
+      if (appState.soundOn) {
+        playBeep(780, 0.08);
+        startBgm();
+      } else {
+        stopBgm();
+      }
     }
 
     /* 劇情與本命設定控制 */
     function openStoryModal() {
       playBeep(620, 0.08);
+      startBgm();
       appState.storyStep = 1;
       renderStoryStep();
       document.getElementById("story-modal-backdrop").classList.remove("hidden");
@@ -547,7 +575,7 @@
       labelEl.textContent = "MESSAGE " + step + " / 3";
       if (step === 1) {
         titleEl.textContent = "はじまりの物語 ♡";
-        contentEl.innerHTML = "深夜 00:00。<br>你的電腦忽然收到一封來自「モルモット先生」的秘密訊息…";
+        contentEl.innerHTML = "深夜 00:00。<br>你的電腦忽然收到一封來自「モルモット先生（豚鼠君）」的秘密訊息…";
         fieldsEl.classList.add("hidden");
         nextBtn.textContent = "NEXT ▷";
       } else if (step === 2) {
@@ -643,29 +671,31 @@
       return /[\u3040-\u309F\u30A0-\u30FF]/.test(text || "");
     }
 
+    // 強制統一中文譯名為「豚鼠君」，避免每次翻譯浮動
+    function normalizeMascotZhName(zhText) {
+      return (zhText || "").replace(/モルモット先生|莫爾莫特先生|摩爾莫特先生|天竺鼠先生|豚鼠先生|莫爾莫特|天竺鼠/g, "豚鼠君");
+    }
+
     function splitBilingualCleanly(rawText) {
       let ans = (rawText || "").replace(/^\[(HAPPY|HYPE|COMFORT)\]\s*/i, "").trim();
       if (ans.includes("|||")) {
         let [p1, p2] = ans.split("|||").map(s => s.trim());
         if (!hasJapaneseKana(p1) && hasJapaneseKana(p2)) [p1, p2] = [p2, p1];
-        return { jp: p1, zh: p2 };
+        return { jp: p1, zh: normalizeMascotZhName(p2) };
       }
       const lines = ans.split(/\n+|(?<=[。！？♡）)])\s+/).map(s => s.trim()).filter(Boolean);
       const jpParts = lines.filter(hasJapaneseKana);
       const zhParts = lines.filter(s => !hasJapaneseKana(s));
       if (jpParts.length && zhParts.length) {
-        return { jp: jpParts.join(" "), zh: zhParts.join(" ") };
+        return { jp: jpParts.join(" "), zh: normalizeMascotZhName(zhParts.join(" ")) };
       }
       if (jpParts.length) {
-        return { jp: jpParts.join(" "), zh: "（モルモット先生正在努力翻譯中，再試一次看看喔！(｡•ㅅ•｡)）" };
+        return { jp: jpParts.join(" "), zh: "（豚鼠君正在努力翻譯中，再試一次看看喔！(｡•ㅅ•｡)）" };
       }
-      return { jp: "わわっ、うまく言葉にできなかったよ〜！(｡•ㅅ•｡)♡", zh: ans };
+      return { jp: "わわっ、うまく言葉にできなかったよ〜！(｡•ㅅ•｡)♡", zh: normalizeMascotZhName(ans) };
     }
 
-    function getFallbackReply(prompt, isPersonaChat) {
-      if (!isPersonaChat) {
-        return appState.oshiName + "と過ごしたこの瞬間がずっと宝物だよ ✧|||和" + appState.oshiName + "一起度過的這一刻永遠都是寶物 ✧";
-      }
+    function getFallbackReply(prompt) {
       if (prompt.includes("累") || prompt.includes("治癒")) {
         return "今日もお疲れさま！" + appState.oshiName + "もきっと応援してるよ (´；ω；`)|||今天也辛苦了！" + appState.oshiName + "一定也在為你加油喔 (´；ω；`)";
       }
@@ -675,19 +705,22 @@
       return appState.oshiName + "って本当にキラキラしてて最高だよね！(｡•ㅅ•｡)♡|||" + appState.oshiName + "真的閃閃發亮超棒的對吧！(｡•ㅅ•｡)♡";
     }
 
-    async function callBackendMascot(prompt, base64Image = null, isPersonaChat = true) {
+    async function callBackendMascot(prompt, base64Image = null) {
       const cleanMsg = prompt.includes("：") ? prompt.split("：").pop().trim() : prompt;
-      if (isPersonaChat && !base64Image && isGibberishInput(cleanMsg)) {
+      if (!base64Image && isGibberishInput(cleanMsg)) {
         const silly = [
-          "えっ！？モルモット先生の頭がぐるぐる回ってるよ〜！もう一回教えて？(｡•ㅅ•｡)|||咦！？モルモット先生的腦袋轉圈圈聽不懂啦～！可以再說一次嗎？(｡•ㅅ•｡)",
-          "ふにゃ？それって宇宙語かな？モルモット先生にはまだ難しいよ！(｡•ㅅ•｡)♡|||呼喵？那是宇宙語言嗎？對モルモット先生來說太難了啦！(｡•ㅅ•｡)♡"
+          "えっ！？モルモット先生の頭がぐるぐる回ってるよ〜！もう一回教えて？(｡•ㅅ•｡)|||咦！？豚鼠君的腦袋轉圈圈聽不懂啦～！可以再說一次嗎？(｡•ㅅ•｡)",
+          "ふにゃ？それって宇宙語かな？モルモット先生にはまだ難しいよ！(｡•ㅅ•｡)♡|||呼喵？那是宇宙語言嗎？對豚鼠君來說太難了啦！(｡•ㅅ•｡)♡"
         ];
         return silly[Math.floor(Date.now() / 1000) % silly.length];
       }
 
-      const sysPrompt = isPersonaChat
-        ? "あなたは可愛いハムスターの妖精「モルモット先生」です。推し「" + appState.oshiName + "」を応援するユーザーと仲良しのお友達です。\n【絶対厳守ルール】\n1. 返事は必ず【日本語のみ（1〜2文、40文字以内）】で書き、直後に「|||」、続けて【繁体字中国語（台湾の可愛い口調）のみ】を1行で書く。日本語と中国語を混ぜないこと！\n2. 一人称は「モルモット先生」を使うこと。\n3. 絵文字は禁止。顔文字（(｡•ㅅ•｡)♡、(✧ω✧)♡、(・囚・)）を1つだけ使う。"
-        : "あなたは推し活手帳ライターです。ユーザーのメモからエモくて可愛い【日本語のみ】の短いフレーズ（22文字以内・絵文字禁止・中国語禁止）を1つ作り、直後に「|||」、続けて【繁体字中国語訳のみ】を1行で出力してください。";
+      const sysPrompt =
+        "【キャラクター設定】あなたの名前は「モルモット先生」です。一人称は必ず「モルモット先生」を使い、自分の名前を聞かれたら「モルモット先生だよ！」と答えてください。推し「" + appState.oshiName + "」を応援するユーザーと仲良しの可愛いハムスターの妖精です。\n" +
+        "【絶対厳守ルール】\n" +
+        "1. 返事は必ず【日本語のみ（1〜2文、40文字以内）】で書き、直後に「|||」、続けて【繁体字中国語（台湾の可愛い口調）のみ】を1行で書く。日本語と中国語を混ぜないこと！\n" +
+        "2. 中国語訳では「モルモット先生」を必ず「豚鼠君」と訳すこと。\n" +
+        "3. 絵文字は禁止。顔文字（(｡•ㅅ•｡)♡、(✧ω✧)♡、(・囚・)）を1つだけ使う。";
 
       const messages = [{ role: "system", content: sysPrompt }];
       appState.chatHistory.slice(-4).forEach(h => {
@@ -707,11 +740,11 @@
         });
         const data = await res.json();
         const ans = data?.choices?.[0]?.message?.content?.trim() || "";
-        if (!ans) return getFallbackReply(prompt, isPersonaChat);
+        if (!ans) return getFallbackReply(prompt);
         const parsed = splitBilingualCleanly(ans);
         return parsed.jp + "|||" + parsed.zh;
       } catch (e) {
-        return getFallbackReply(prompt, isPersonaChat);
+        return getFallbackReply(prompt);
       }
     }
 
@@ -728,7 +761,7 @@
       playBeep(680, 0.06);
 
       document.getElementById("npc-jp-text").textContent = "モルモット先生が考え中… (・囚・) ...";
-      const raw = await callBackendMascot("推し「" + appState.oshiName + "」についての会話：" + msg, null, true);
+      const raw = await callBackendMascot("推し「" + appState.oshiName + "」についての会話：" + msg, null);
       const parsed = splitBilingualCleanly(raw);
 
       renderMascotSprite(true);
@@ -739,11 +772,78 @@
       appState.chatHistory.push({ role: "assistant", content: parsed.jp });
 
       const logBox = document.getElementById("chat-history-log");
-      logBox.innerHTML += "<div><b>YOU:</b> " + msg + '</div><div style="color:var(--theme-border); margin-bottom:6px;"><b>モルモット先生:</b> ' + parsed.jp + "（" + parsed.zh + "）</div>";
+      logBox.innerHTML += "<div><b>YOU:</b> " + msg + '</div><div style="color:var(--theme-border); margin-bottom:6px;"><b>モルモット先生（豚鼠君）:</b> ' + parsed.jp + "（" + parsed.zh + "）</div>";
       logBox.scrollTop = logBox.scrollHeight;
     }
 
-    /* STUDIO MODE：單一應援色拍立得繪製 */
+    /* STUDIO MODE：內建 18 句日文應援語錄庫與即時拍立得繪製 */
+    const OSHI_QUOTES_18 = [
+      { jp: "君と過ごしたこの瞬間がずっと宝物だよ ✧", zh: "和你一起度過的這一刻永遠都是寶物 ✧" },
+      { jp: "{OSHI}が笑っていれば、それだけで幸せ！♡", zh: "只要{OSHI}笑著，我就覺得好幸福！♡" },
+      { jp: "今日も世界で一番キラキラしてるよ ✦", zh: "今天也是世界上最閃閃發亮的存在 ✦" },
+      { jp: "出会えてよかった。ずっと応援してるね！", zh: "能遇見你真是太好了，會永遠為你應援喔！" },
+      { jp: "{OSHI}の存在が毎日の元気の源だよ ♪", zh: "{OSHI}的存在就是我每天活力的來源 ♪" },
+      { jp: "尊すぎて語彙力が消えた…最高の推し！", zh: "太尊貴了害我語彙力歸零…最棒的本命！" },
+      { jp: "これからも同じ景色を一緒に見ようね ✧", zh: "今後也要一起看遍同樣的風景喔 ✧" },
+      { jp: "目が合った気がして心臓が止まりそう…♡", zh: "感覺好像對到眼了，心臟快要停下來了…♡" },
+      { jp: "推しの笑顔は地球を救う！今日も優勝！", zh: "本命的笑容能拯救地球！今天也是冠軍！" },
+      { jp: "好きになってから毎日がカラフルになったよ ★", zh: "喜歡上你之後，每一天都變得繽紛起來了 ★" },
+      { jp: "{OSHI}の夢が全部叶いますように…♡", zh: "希望{OSHI}的所有夢想都能一一實現…♡" },
+      { jp: "画面越しでも伝わる圧倒的オーラ！最高！", zh: "即使隔著螢幕也能感受到的壓倒性氣場！太棒了！" },
+      { jp: "今日という日を絶対に忘れないよ ✧", zh: "絕對不會忘記今天這個特別的日子 ✧" },
+      { jp: "疲れた時はいつでも{OSHI}を見て充電中 ♪", zh: "累的時候隨時看著{OSHI}就能充滿電 ♪" },
+      { jp: "銀河一大好き！これからもずっと推し続けます！", zh: "全銀河系最喜歡你！今後也會一直推下去！" },
+      { jp: "その歌声と笑顔にいつも救われてるよ ♡", zh: "總是被你的歌聲與笑容拯救著呢 ♡" },
+      { jp: "神席すぎて震えてる…最高の思い出！✦", zh: "位置神到在發抖…最棒的回憶！✦" },
+      { jp: "どんな未来でも、ずっと味方でいるからね！", zh: "無論在怎樣的未來，我都會一直站在你這邊！" }
+    ];
+
+    let lastQuoteIdx = -1;
+
+    function pickRandomOshiQuote() {
+      playBeep(700, 0.07);
+      let idx = Math.floor(Math.random() * OSHI_QUOTES_18.length);
+      if (idx === lastQuoteIdx) idx = (idx + 1) % OSHI_QUOTES_18.length;
+      lastQuoteIdx = idx;
+
+      const item = OSHI_QUOTES_18[idx];
+      const jpText = item.jp.replace(/\{OSHI\}/g, appState.oshiName);
+      const zhText = item.zh.replace(/\{OSHI\}/g, appState.oshiName);
+
+      appState.studioQuoteJp = jpText;
+      appState.studioQuoteZh = zhText;
+      document.getElementById("studio-memo").value = jpText;
+
+      document.getElementById("studio-quote-display").innerHTML =
+        '<div style="font-weight:bold; margin-bottom:4px;">' + jpText + '</div>' +
+        '<div style="font-size:12px; color:#6B5B8C;">譯：' + zhText + '</div>';
+      document.getElementById("studio-pochi-comment").textContent =
+        "(・囚・) 抽到第 " + (idx + 1) + " 句應援語錄囉！已即時印在拍立得上了 (✧ω✧)♡";
+
+      const toast = document.getElementById("studio-saved-toast");
+      toast.textContent = "★ QUOTE #" + (idx + 1) + " APPLIED! // 語錄已套用 ★";
+      toast.classList.remove("hidden");
+
+      renderCollageCanvas();
+    }
+
+    function syncManualStudioQuote(val) {
+      const text = val.trim();
+      if (!text) {
+        appState.studioQuoteJp = appState.oshiName + "と過ごしたこの瞬間がずっと宝物だよ ✧";
+        appState.studioQuoteZh = "和" + appState.oshiName + "一起度過的這一刻永遠都是寶物 ✧";
+      } else {
+        appState.studioQuoteJp = text;
+        appState.studioQuoteZh = "（自訂手動輸入文字）";
+      }
+
+      document.getElementById("studio-quote-display").innerHTML =
+        '<div style="font-weight:bold; margin-bottom:4px;">' + appState.studioQuoteJp + '</div>' +
+        '<div style="font-size:12px; color:#6B5B8C;">' + appState.studioQuoteZh + '</div>';
+
+      renderCollageCanvas();
+    }
+
     function handleStudioUpload(e) {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -873,27 +973,6 @@
       ctx.restore();
     }
 
-    async function generateStudioMemory() {
-      playBeep(700, 0.08);
-      const memo = document.getElementById("studio-memo").value.trim() || (appState.oshiName + "に会えて幸せすぎる一日！");
-      const toast = document.getElementById("studio-saved-toast");
-      toast.textContent = "[ PROCESSING... AI 正在撰寫日文語錄 ]";
-      toast.classList.remove("hidden");
-
-      const raw = await callBackendMascot("推し「" + appState.oshiName + "」の現場メモ：「" + memo + "」", null, false);
-      const [jp, zh] = raw.includes("|||") ? raw.split("|||") : [raw, "（翻譯載入完成）"];
-
-      appState.studioQuoteJp = jp.trim();
-      appState.studioQuoteZh = zh.trim();
-      document.getElementById("studio-quote-display").innerHTML =
-        '<div style="font-weight:bold; margin-bottom:4px;">' + appState.studioQuoteJp + '</div>' +
-        '<div style="font-size:12px; color:#6B5B8C;">譯：' + appState.studioQuoteZh + '</div>';
-      document.getElementById("studio-pochi-comment").textContent = "(・囚・) 日文語錄已經印在拍立得上囉！快按下下載保存吧 (✧ω✧)♡";
-
-      renderCollageCanvas();
-      toast.textContent = "★ MEMORY SAVED! // 拍立得製作完成 ★";
-    }
-
     function downloadCanvas(canvasId, filename) {
       playBeep(760, 0.08);
       const link = document.createElement("a");
@@ -927,7 +1006,6 @@
       renderCalendarGrid();
     }
 
-    // 取得指定日期的封面索引（預設第 0 張，若有自訂封面則回傳指定索引）
     function getCoverIndexForDate(key) {
       const items = appState.calData[key] || [];
       const savedIdx = appState.calCoverIdx[key];
@@ -1064,7 +1142,7 @@
           document.getElementById("cal-note-input").value = "";
           renderCalendarGrid();
 
-          const raw = await callBackendMascot("推し「" + appState.oshiName + "」の写真をカレンダーに貼った（メモ：" + (note || "なし") + "）。可愛く褒めて！", dataUrl, true);
+          const raw = await callBackendMascot("推し「" + appState.oshiName + "」の写真をカレンダーに貼った（メモ：" + (note || "なし") + "）。可愛く褒めて！", dataUrl);
           const parsed = splitBilingualCleanly(raw);
           document.getElementById("cal-pochi-praise").innerHTML =
             '<div>(・囚・) ' + parsed.jp + '</div>' +
@@ -1078,7 +1156,6 @@
       reader.readAsDataURL(file);
     }
 
-    // 修正版整月海報匯出：精準 1:1 正方形網格、支援指定封面且動態計算列數不裁切底部
     async function exportMonthlyPoster() {
       playBeep(780, 0.09);
       const year = parseInt(document.getElementById("cal-year").value);
@@ -1089,8 +1166,8 @@
       const accent = (THEMES[appState.themeKey] || THEMES.purple).main;
 
       const cell = 110, gap = 10, startX = 45, startY = 128;
-      const W = startX * 2 + 7 * cell + 6 * gap; // 910px 精準對稱寬度
-      const H = startY + totalRows * (cell + gap) + 75; // 依當月實際週數動態計算高度
+      const W = startX * 2 + 7 * cell + 6 * gap;
+      const H = startY + totalRows * (cell + gap) + 75;
 
       const canvas = document.getElementById("poster-canvas");
       canvas.width = W;
@@ -1102,12 +1179,10 @@
       ctx.strokeStyle = accent; ctx.lineWidth = 10; ctx.strokeRect(10, 10, W - 20, H - 20);
       ctx.strokeStyle = "#2B233D"; ctx.lineWidth = 3; ctx.strokeRect(20, 20, W - 40, H - 40);
 
-      // 頂部標題
       ctx.fillStyle = "#2B233D";
       ctx.font = "bold 32px 'Silkscreen', 'DotGothic16', monospace";
       ctx.fillText(year + "." + String(month).padStart(2,"0") + "  " + appState.oshiName + " MEMORIES", startX, 66);
 
-      // 星期表頭
       const weekdays = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
       weekdays.forEach((w, colIdx) => {
         const wx = startX + colIdx * (cell + gap);
@@ -1116,7 +1191,6 @@
         ctx.fillText(w, wx + 36, 110);
       });
 
-      // 繪製每一天格子（保持 1:1 正方形比例不變形，並採用使用者指定的封面照）
       for (let d = 1; d <= daysInMonth; d++) {
         const idx = firstDay + d - 1;
         const r = Math.floor(idx / 7), c = idx % 7;
@@ -1129,7 +1203,6 @@
           const im = new Image();
           im.src = items[coverIdx].img;
           await new Promise(res => { im.onload = res; im.onerror = res; });
-          // 使用等比例置中裁切，防止原圖被拉扁或拉長
           drawFittedImage(ctx, im, x, y, cell, cell, false, "#FFFFFF");
           ctx.strokeStyle = "#2B233D"; ctx.lineWidth = 3; ctx.strokeRect(x, y, cell, cell);
         } else {
@@ -1137,14 +1210,12 @@
           ctx.strokeStyle = "#CCCCCC"; ctx.lineWidth = 2; ctx.strokeRect(x, y, cell, cell);
         }
 
-        // 日期標籤
         ctx.fillStyle = "#FFFFFF"; ctx.fillRect(x + 4, y + 4, 28, 20);
         ctx.strokeStyle = "#2B233D"; ctx.lineWidth = 1.5; ctx.strokeRect(x + 4, y + 4, 28, 20);
         ctx.fillStyle = "#2B233D"; ctx.font = "14px 'DotGothic16', monospace";
         ctx.fillText(String(d), x + 8, y + 19);
       }
 
-      // 底部署名（統一改為モルモット先生）
       ctx.fillStyle = accent;
       ctx.font = "bold 20px 'DotGothic16', monospace";
       ctx.fillText("♡ 今月も " + appState.oshiName + " が大好きでした！ — モルモット先生 (・囚・)", startX, H - 36);
