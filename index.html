@@ -973,12 +973,71 @@
       ctx.restore();
     }
 
-    function downloadCanvas(canvasId, filename) {
+        function downloadCanvas(canvasId, filename) {
       playBeep(760, 0.08);
-      const link = document.createElement("a");
-      link.download = filename;
-      link.href = document.getElementById(canvasId).toDataURL("image/png");
-      link.click();
+      const canvas = document.getElementById(canvasId);
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+
+        // 1. 手機端優先嘗試呼叫原生系統分享選單（可直接點「儲存影像」進相簿）
+        if (isMobile && navigator.canShare) {
+          const file = new File([blob], filename, { type: "image/png" });
+          if (navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({ files: [file], title: filename });
+              return;
+            } catch (err) {
+              // 使用者取消分享或瀏覽器不支援檔案分享時，繼續執行下方備援方案
+              if (err && err.name === "AbortError") return;
+            }
+          }
+        }
+
+        // 2. 電腦版與支援 Blob 下載的手機瀏覽器（Chrome / Edge）
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.download = filename;
+        link.href = blobUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        // 3. 針對 iOS Safari / LINE 內建瀏覽器提供長按儲存燈箱（確保 100% 存得到圖）
+        if (isMobile) {
+          showMobileSaveModal(blobUrl, filename);
+        } else {
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
+        }
+      }, "image/png");
+    }
+
+    // 手機專屬長按存圖彈窗（防擋下載終極保險）
+    function showMobileSaveModal(imgUrl, filename) {
+      let modal = document.getElementById("mobile-save-modal");
+      if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "mobile-save-modal";
+        modal.className = "modal-backdrop";
+        modal.innerHTML =
+          '<div class="story-modal" style="max-width:420px; text-align:center;">' +
+            '<div class="win-titlebar"><span>♡ IMAGE EXPORT // 長按圖片儲存</span><span style="cursor:pointer;" onclick="closeMobileSaveModal()">×</span></div>' +
+            '<div style="padding:16px;">' +
+              '<div style="font-size:13px; color:var(--theme-border); margin-bottom:10px; font-weight:bold;">📱 手機請「長按下方圖片 2 秒」→ 選「儲存到照片」</div>' +
+              '<img id="mobile-save-preview" style="width:100%; max-height:60vh; object-fit:contain; border:3px solid var(--ink); background:#FFF;" />' +
+              '<button class="retro-btn primary" style="width:100%; margin-top:12px;" onclick="closeMobileSaveModal()">完成關閉 ▸</button>' +
+            '</div>' +
+          '</div>';
+        document.body.appendChild(modal);
+      }
+      document.getElementById("mobile-save-preview").src = imgUrl;
+      modal.classList.remove("hidden");
+    }
+
+    function closeMobileSaveModal() {
+      const modal = document.getElementById("mobile-save-modal");
+      if (modal) modal.classList.add("hidden");
     }
 
     /* =====================================================================
